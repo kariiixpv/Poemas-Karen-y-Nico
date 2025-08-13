@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Poemas Interconectados Bilingües</title>
+<style>
+  body {
+    margin: 0;
+    padding: 50px 20px;
+    font-family: 'Times New Roman', serif;
+    background: #dddce1;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #4b3b2b;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .container {
+    background: #f7f4f1dd;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-radius: 18px;
+    max-width: 650px;
+    padding: 30px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  h2 {
+    color: #8b5e3c;
+    font-style: italic;
+    margin-bottom: 25px;
+    font-size: 2.1rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    white-space: pre-line;
+  }
+
+  a {
+    color: #b67c52;
+    text-decoration: underline;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  a:hover {
+    color: #7a4b20;
+  }
+
+  .voltar {
+    margin-top: 30px;
+    display: inline-block;
+    color: #a57b5a;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1.5px solid #a57b5a;
+    padding: 6px 14px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+  }
+  .voltar:hover {
+    background-color: #a57b5a;
+    color: #fff;
+  }
+
+  .portu {
+    color: #d2691e;
+    font-weight: 700;
+  }
+
+  .version-es {
+    font-size: 0.8rem;
+    color: #b2a18a;
+    opacity: 0.4;
+    margin-top: 25px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .version-es:hover {
+    opacity: 1;
+    color: #8b5e3c;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="poema">
+
+  <!-- Aquí se carga el poema dinámicamente -->
+
+</div>
+
+<script>
+const poemas = {
+  'nico1': {
+    titulo: "Fragmentos do <span class='portu'>Coração</span> (Nicolás)",
+    texto: `Si te dieras cuenta por ti todo lo ${hiper('<span class="portu">daría</span>', 'karen1')} haría y desearía para que seas mía.\n\n
+Yo por ti daría el mundo aunque la vida me costará y por solo un beijo tuyo entregaría mi gran alma.\n\n
+Me duele el corazón porque no me das amor con tan solo una mirada me aliviarías mi dolor.\n\n
+También hoy busco razones para seguir adelante.\n\n
+Cada palabra es un puente.\n\n
+¿Quieres conocer ${hiper('otro <span class="portu">sonho</span>', 'nico2')}?`,
+    volver: false,
+    esVersionId: 'nico1_es'
+  },
+  'karen1': {
+    titulo: "Alma Entre Sombras",
+    texto: `Al día de hoy sigo sin comprender por qué,\n
+si amo tan sincero y lo entrego todo,\n
+siempre me tratan como a una <span class="portu">folha</span> de papel,\n
+incluso si cambio mi ser a su acomodo.\n\n
+Con migajas de amor ya me conformo,\n
+aunque sé que es un error hacerlo,\n
+pero es que con tan poco me enamoro...\n
+Dios mío, ¿qué pasa?, no entiendo.\n\n
+¿Quieres descubrir ${hiper('nuevas <span class="portu">metas</span>', 'karen2')}?\n
+O vuelve a la fuente del ${hiper('<span class="portu">coração</span>', 'nico1')}?`,
+    volver: true,
+    esVersionId: 'karen1_es'
+  },
+  'nico2': {
+    titulo: "Luz de Esperança",
+    texto: `Deseo que estuvieras aquí para que me veas triunfar,\n
+un solo día es el que quiero para poderte mirar.\n\n
+Sin ti siento que no puedo pero así no lo querías,\n
+lo doy todo todos los días para que me veas llena de alegría.\n\n
+En tus ojos veo el brillo y en mis sueños tú estás aquí\n
+como un suspiro que no termina un amor que no tiene fin.\n\n
+Nuestro ${hiper('<span class="portu">sonho</span>', 'karen2')} siempre será el tema que me marcará.\n\n
+¿Quieres saber más sobre la ${hiper('fuerza del <span class="portu">amor</span>', 'karen2')}?\n
+O regresa al ${hiper('inicio', 'nico1')}?`,
+    volver: true,
+    esVersionId: 'nico2_es'
+  },
+  'karen2': {
+    titulo: "Raíces de <span class='portu'>Amor</span>",
+    texto: `Mamá, cada triunfo quisiera mostrarte,\n
+sentir tu <span class="portu">abraço</span> y poder contarte,\n
+que todo lo bueno que hoy conseguí\n
+lleva tu fuerza cuidando de mí.\n\n
+En cada meta que logro alcanzar,\n
+escucho tu voz que me hace avanzar,\n
+aunque la vida nos quiera apartar,\n
+en mi corazón no te dejo de amar.\n\n
+Miro al cielo y te veo brillar,\n
+como una estrella que sabe guiar,\n
+y mientras viva te voy a honrar,\n
+porque en mis pasos siempre vas a estar.\n\n
+¿Quieres regresar a los ${hiper('<span class="portu">sonhos</span>', 'nico2')}?\n
+O volver al ${hiper('<span class="portu">alma</span>', 'karen1')}?`,
+    volver: true,
+    esVersionId: 'karen2_es'
+  },
+
+  // Versión completa en español (sin portugués)
+  'nico1_es': {
+    titulo: "Fragmentos del Corazón (Versión Completa Español)",
+    texto: `Si te dieras cuenta por ti todo lo daría, haría y desearía para que seas mía.\n\n
+Yo por ti daría el mundo aunque la vida me costara y por solo un beso tuyo entregaría mi gran alma.\n\n
+Me duele el corazón porque no me das amor con tan solo una mirada me aliviarías mi dolor.\n\n
+También hoy busco razones para seguir adelante.\n\n
+Cada palabra es un puente.\n\n
+¿Quieres conocer otro sueño?`,
+    volver: true,
+    esVersionId: null
+  },
+  'karen1_es': {
+    titulo: "Alma Entre Sombras (Versión Completa Español)",
+    texto: `Al día de hoy sigo sin comprender por qué,\n
+si amo tan sincero y lo entrego todo,\n
+siempre me tratan como a una hoja de papel,\n
+incluso si cambio mi ser a su acomodo.\n\n
+Con migajas de amor ya me conformo,\n
+aunque sé que es un error hacerlo,\n
+pero es que con tan poco me enamoro...\n
+Dios mío, ¿qué pasa?, no entiendo.\n\n
+¿Quieres descubrir nuevas metas?\n
+O vuelve a la fuente del corazón.`,
+    volver: true,
+    esVersionId: null
+  },
+  'nico2_es': {
+    titulo: "Luz de Esperanza (Versión Completa Español)",
+    texto: `Deseo que estuvieras aquí para que me veas triunfar,\n
+un solo día es el que quiero para poderte mirar.\n\n
+Sin ti siento que no puedo pero así no lo querías,\n
+lo doy todo todos los días para que me veas llena de alegría.\n\n
+En tus ojos veo el brillo y en mis sueños tú estás aquí\n
+como un suspiro que no termina un amor que no tiene fin.\n\n
+Nuestro sueño siempre será el tema que me marcará.\n\n
+¿Quieres saber más sobre la fuerza del amor?\n
+O regresa al inicio.`,
+    volver: true,
+    esVersionId: null
+  },
+  'karen2_es': {
+    titulo: "Raíces de Amor (Versión Completa Español)",
+    texto: `Mamá, cada triunfo quisiera mostrarte,\n
+sentir tu abrazo y poder contarte,\n
+que todo lo bueno que hoy conseguí\n
+lleva tu fuerza cuidando de mí.\n\n
+En cada meta que logro alcanzar,\n
+escucho tu voz que me hace avanzar,\n
+aunque la vida nos quiera apartar,\n
+en mi corazón no te dejo de amar.\n\n
+Miro al cielo y te veo brillar,\n
+como una estrella que sabe guiar,\n
+y mientras viva te voy a honrar,\n
+porque en mis pasos siempre vas a estar.\n\n
+¿Quieres regresar a los sueños?\n
+O volver al alma.`,
+    volver: true,
+    esVersionId: null
+  },
+};
+
+function hiper(texto, id) {
+  return `<a onclick="cargarPoema('${id}')">${texto}</a>`;
+}
+
+const contenedor = document.getElementById('poema');
+
+function cargarPoema(id) {
+  const poema = poemas[id];
+  contenedor.innerHTML = `
+    <h2>${poema.titulo}</h2>
+    <p>${poema.texto}</p>
+    ${poema.volver ? `<div class="voltar" onclick="cargarPoema('nico1')">Volver al inicio</div>` : ''}
+    ${poema.esVersionId ? `<div class="version-es" onclick="cargarPoema('${poema.esVersionId}')">Versión completa en español</div>` : ''}
+  `;
+}
+
+cargarPoema('nico1');
+</script>
+
+</body>
+</html>
